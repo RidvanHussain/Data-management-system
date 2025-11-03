@@ -1,0 +1,37 @@
+{% extends 'employees/base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title mb-4">Employees</h2>
+        <a href="{% url 'add_employee' %}" class="btn btn-primary mb-3">Add New</a>
+    {% if employees %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.department }}</td>
+                    <td>
+                        <a href="{% url 'update_employee' emp.pk %}" class="btn btn-warning btn-sm">Update</a>
+                        <a href="{% url 'remove_employee' emp.pk %}" class="btn btn-danger btn-sm">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    
+    {% else %}
+        <p class="text-muted">There is no Employee data. <a href="{% url 'add_employee' %}">Add Employee</a>.</p>
+    {% endif %}
+    </div>
+</div>
+{% endblock %}

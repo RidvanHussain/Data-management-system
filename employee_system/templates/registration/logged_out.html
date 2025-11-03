@@ -1,0 +1,9 @@
+{% extends 'employees/base.html' %}
+{% block content %}
+<div class="card text-center">
+    <div class="card-body">
+        <h2 class="card-title mb-4">Logged Out</h2>
+        <p>You have been logged out. <a href="{% url 'signup' %}" class="btn btn-primary">Sign up again</a> or <a href="{% url 'login' %}" class="btn btn-secondary">log in</a>.</p>
+    </div>
+</div>
+{% endblock %}
